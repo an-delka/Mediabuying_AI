@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    container_name: mediabuying_ai
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_PATH: /app/data/mediabuying.db
+    volumes:
+      - db_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  db_data:
